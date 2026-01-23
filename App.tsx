@@ -9,13 +9,11 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import BookingModal from './components/BookingModal';
-import CameraAnalysisModal from './components/CameraAnalysisModal';
 import ProtocolDetailsModal from './components/ProtocolDetailsModal';
 
 const App: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-  const [isAnalysisModalOpen, setIsAnalysisModalOpen] = useState(false);
   const [isProtocolModalOpen, setIsProtocolModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -30,9 +28,6 @@ const App: React.FC = () => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const openBooking = () => setIsBookingModalOpen(true);
   const closeBooking = () => setIsBookingModalOpen(false);
-  
-  const openAnalysis = () => setIsAnalysisModalOpen(true);
-  const closeAnalysis = () => setIsAnalysisModalOpen(false);
 
   const openProtocol = () => setIsProtocolModalOpen(true);
   const closeProtocol = () => setIsProtocolModalOpen(false);
@@ -47,7 +42,7 @@ const App: React.FC = () => {
       />
       
       <main>
-        <Hero openBooking={openBooking} openAnalysis={openAnalysis} />
+        <Hero openBooking={openBooking} />
         <Services openProtocolDetails={openProtocol} />
         <Differentiators />
         <SocialProof />
@@ -59,10 +54,6 @@ const App: React.FC = () => {
       
       {isBookingModalOpen && (
         <BookingModal isOpen={isBookingModalOpen} onClose={closeBooking} />
-      )}
-
-      {isAnalysisModalOpen && (
-        <CameraAnalysisModal isOpen={isAnalysisModalOpen} onClose={closeAnalysis} />
       )}
 
       {isProtocolModalOpen && (

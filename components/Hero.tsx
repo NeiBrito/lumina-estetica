@@ -1,13 +1,12 @@
 
 import React from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
   openBooking: () => void;
-  openAnalysis: () => void;
 }
 
-const Hero: React.FC<HeroProps> = ({ openBooking, openAnalysis }) => {
+const Hero: React.FC<HeroProps> = ({ openBooking }) => {
   return (
     <section id="inicio" className="relative min-h-screen flex items-center pt-20 bg-nude overflow-hidden">
       {/* Abstract Background Shapes */}
@@ -34,18 +33,10 @@ const Hero: React.FC<HeroProps> = ({ openBooking, openAnalysis }) => {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
               <button 
                 onClick={openBooking}
-                className="w-full sm:w-auto px-8 py-4 bg-gray-900 text-white rounded-full text-lg font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center group"
+                className="w-full sm:w-auto px-10 py-5 bg-gray-900 text-white rounded-full text-xl font-bold shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center group"
               >
                 Agendar Avaliação
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
-              </button>
-              
-              <button 
-                onClick={openAnalysis}
-                className="w-full sm:w-auto px-8 py-4 bg-white text-gray-800 rounded-full text-lg font-semibold shadow-[0_4px_20px_rgba(0,0,0,0.08)] border border-gray-100 hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center group"
-              >
-                <Sparkles className="mr-2 text-dry-rose" size={20} />
-                Simulador IA
+                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={24} />
               </button>
             </div>
           </div>
